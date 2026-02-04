@@ -1,14 +1,21 @@
 # data
 data/
 
+
+
 # cred
 cred/
+logs/
+config/
+
+# env
+.env
 
 # IDE                                              
 .idea/                                             
 .vscode/                                           
 *.swp                                              
-                                                    
+
 # OS                                               
 .DS_Store                                          
 Thumbs.db  
