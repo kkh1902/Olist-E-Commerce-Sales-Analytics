@@ -1,0 +1,12 @@
+[project]
+name = "ecommerce-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.8"
+dependencies = [
+    "jupyterlab>=4.3.8",
+    "matplotlib>=3.7.5",
+    "numpy>=1.24.4",
+    "pandas>=2.0.3",
+    "seaborn>=0.13.2",
+]
