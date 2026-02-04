@@ -1,8 +1,9 @@
 # data
 data/
 
-# ==== airflow ==== #
-## 
+
+
+# cred
 cred/
 logs/
 config/
@@ -18,3 +19,20 @@ config/
 # OS                                               
 .DS_Store                                          
 Thumbs.db  
+
+
+# Terraform                                                                                        
+.terraform/                                                                                        
+.terraform.lock.hcl                                                                                
+*.tfstate                                                                                          
+*.tfstate.*                                                                                        
+*.tfvars                                                                                           
+crash.log                                                                                          
+override.tf                                                                                        
+override.tf.json                                                                                   
+*_override.tf                                                                                      
+*_override.tf.json                                                                                 
+                                                                                                    
+# 민감 정보                                                                                        
+cred/                                                                                              
+*.json   
