@@ -10,6 +10,8 @@ from pathlib import Path
 dag_folder = Path(__file__).parent.parent
 sys.path.insert(0, str(dag_folder))
 
+print(dag_folder)
+
 # 환경 변수 설정 (테스트용)
 os.environ['GCP_CONN_ID'] = 'google_cloud_default'
 os.environ['GCS_BUCKET'] = 'test-ecommerce-bucket'
