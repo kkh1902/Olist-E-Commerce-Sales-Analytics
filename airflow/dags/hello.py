@@ -1,26 +1,31 @@
-from __future__ import annotations
+"""
+Simple Hello DAG for testing task wiring.
+"""
 
-import logging
 from datetime import datetime
 
 from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
 
-logger = logging.getLogger(__name__)
-
-
-def _say_hello() -> None:
-    logger.info("Hello from Airflow!")
+from common.notifications import slack_alert_success
+from tasks.hello_tasks import create_hello_task
 
 
 with DAG(
-    dag_id="hello",
+    dag_id='hello_test_dag',
+    description='Test DAG with hello task wiring',
+    schedule=None,
     start_date=datetime(2024, 1, 1),
-    schedule="@daily",
     catchup=False,
-    tags=["example"],
+    tags=['test', 'hello'],
 ) as dag:
-    PythonOperator(
-        task_id="say_hello",
-        python_callable=_say_hello,
+    start = EmptyOperator(task_id='start')
+
+    hello = create_hello_task(
+        task_id='hello',
+        name="higihun",
     )
+
+    end = EmptyOperator(task_id='end')
+
+    start >> hello >> end

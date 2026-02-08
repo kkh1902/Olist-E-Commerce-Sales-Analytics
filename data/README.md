@@ -1,1 +1,1 @@
-데이터 EDA      
+데이터 EDA      ![erd](erd.png)
