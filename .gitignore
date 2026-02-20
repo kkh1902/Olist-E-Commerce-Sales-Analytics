@@ -11,6 +11,8 @@ config/
 
 # env
 .env
+.env.dev
+.env.prod
 
 # IDE                                              
 .idea/                                             

@@ -46,6 +46,11 @@
    - 테스트 전략
    - 테스트 작성 방법
 
+9. **[CSV→Parquet 표준 설계](./PIPELINE_DATAFLOW_STANDARD.md)** ⭐ 권장
+   - Raw/Temp/Processed/Rejected 구조
+   - Transform 실패 vs DQ 실패 분기
+   - 파티션/타입캐스팅/모니터링 기준
+
 ### 📋 빠른 참조
 
 - **[새 태스크 추가 빠른 참조](../ADD_TASK_QUICKREF.md)** - 체크리스트 & 명령어

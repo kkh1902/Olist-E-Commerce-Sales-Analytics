@@ -143,7 +143,8 @@ airflow/
 │   └── ecommerce-sa.json              # GCP 서비스 계정
 ├── logs/
 ├── docker-compose.yaml
-├── .env
+├── (root) ../.env.dev              # 기본 환경 변수 파일
+├── (root) ../.env.prod             # 운영 환경 변수 파일
 └── README.md
 ```
 

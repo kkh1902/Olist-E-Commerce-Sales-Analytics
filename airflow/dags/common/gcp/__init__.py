@@ -1,1 +1,0 @@
-"""GCP integration utilities."""
