@@ -26,7 +26,7 @@ Thumbs.db
 # Python
 __pycache__/
 *.pyc
-
+__init__.py
 
 # Terraform                                                                                        
 .terraform/                                                                                        
