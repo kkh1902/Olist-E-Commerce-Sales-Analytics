@@ -4,7 +4,7 @@ from pathlib import Path
 from airflow.models import DagBag
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]  # airflow/
+PROJECT_ROOT = Path(__file__).resolve().parents[2]  # airflow/
 DAGS_DIR = PROJECT_ROOT / "dags"
 
 

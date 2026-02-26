@@ -1,2 +1,3 @@
 pytest
-pytest-xdist 
+pytest-xdist
+python-dotenv>=1.0.1
