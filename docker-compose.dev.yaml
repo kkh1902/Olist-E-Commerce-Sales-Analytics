@@ -1,0 +1,6 @@
+name: ecommerce-pipeline-dev
+
+services:
+  airflow-apiserver:
+    ports:
+      - "8081:8080"

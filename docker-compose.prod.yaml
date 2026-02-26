@@ -1,0 +1,8 @@
+name: ecommerce-pipeline-prod
+
+services:
+  airflow-apiserver:
+    env_file:
+      - ${ENV_FILE_PATH:-.env.prod}
+    ports:
+      - "8082:8080"

@@ -2,8 +2,6 @@
 data/*.csv
 data/.ipynb_checkpoints
 
-
-
 # cred
 cred/
 logs/
@@ -11,6 +9,8 @@ config/
 
 # env
 .env
+.env.dev
+.env.prod
 
 # IDE                                              
 .idea/                                             
@@ -24,7 +24,7 @@ Thumbs.db
 # Python
 __pycache__/
 *.pyc
-
+__init__.py
 
 # Terraform                                                                                        
 .terraform/                                                                                        
@@ -36,7 +36,12 @@ crash.log
 override.tf                                                                                        
 override.tf.json                                                                                   
 *_override.tf                                                                                      
-*_override.tf.json                                                                                 
+*_override.tf.json     
+
+# Airflow
+airflow/airflow.cfg
+airflow/airflow.db*
+
                                                                                                     
 # 민감 정보                                                                                        
 cred/                                                                                              
