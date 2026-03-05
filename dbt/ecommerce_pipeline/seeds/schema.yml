@@ -1,0 +1,13 @@
+version: 2
+
+seeds:
+  - name: product_category_name_translation
+    description: "Product category translation mapping table"
+    columns:
+      - name: product_category_name
+        tests:
+          - not_null
+          - unique
+      - name: product_category_name_english
+        tests:
+          - not_null
