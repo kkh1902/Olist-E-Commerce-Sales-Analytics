@@ -1,0 +1,12 @@
+flowchart TD
+    A["Data Source: Local CSV, External"] --> B["Airflow Ingest"]
+    B --> C["GCS Raw: gs://bucket/raw/*.csv"]
+    C --> D["Spark Transform, Schema Cast, DQ"]
+    D --> E["GCS Processed: gs://bucket/processed/*.parquet"]
+    D --> F["GCS Rejected Transform: failure_stage=transform"]
+    D --> G["GCS Rejected DQ: failure_stage=dq"]
+    E --> H["BigQuery Source and Raw Tables"]
+    H --> I["dbt Staging"]
+    I --> J["dbt Intermediate"]
+    J --> K["dbt Marts Fact and Dim"]
+    K --> L["BI Analytics Reporting"]

@@ -6,7 +6,12 @@ sources:
     schema: dev_commerce_dataset
     tables:
       - name: orders
+        identifier: olist_orders_dataset
       - name: customers
+        identifier: olist_customers_dataset
       - name: order_items
+        identifier: olist_order_items_dataset
       - name: order_payments
+        identifier: olist_order_payments_dataset
       - name: products
+        identifier: olist_products_dataset

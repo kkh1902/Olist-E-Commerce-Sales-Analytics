@@ -15,4 +15,5 @@ dependencies = [
     "pandas>=2.0.3",
     "pytest>=9.0.2",
     "seaborn>=0.13.2",
+    "google>=3.0.0",
 ]
