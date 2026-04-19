@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_customer_order_metrics
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: int_product_sales_metrics
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+
+  - name: int_order_metrics
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null

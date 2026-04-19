@@ -25,9 +25,23 @@ class TransformResult:
 
 # raw/<dataset>/ 아래 CSV 객체만 수집한다.
 def list_raw_csv_objects(hook: GCSHook, bucket_name: str, raw_prefix: str, dataset: str) -> list[str]:
-    prefix = f"{raw_prefix.strip('/')}/{dataset}/"
-    objects = hook.list(bucket_name=bucket_name, prefix=prefix) or []
-    return sorted([obj for obj in objects if obj.lower().endswith(".csv")])
+    normalized_raw_prefix = raw_prefix.strip("/")
+    dataset_prefix = f"{normalized_raw_prefix}/{dataset}/"
+    objects = hook.list(bucket_name=bucket_name, prefix=dataset_prefix) or []
+    csv_objects = sorted([obj for obj in objects if obj.lower().endswith(".csv")])
+    if csv_objects:
+        return csv_objects
+
+    # raw/<dataset>/ 구조가 없을 때, raw/ 아래에서 dataset 키워드가 포함된 CSV를 보조 탐색한다.
+    fallback_objects = hook.list(bucket_name=bucket_name, prefix=f"{normalized_raw_prefix}/") or []
+    dataset_key = dataset.lower()
+    return sorted(
+        [
+            obj
+            for obj in fallback_objects
+            if obj.lower().endswith(".csv") and dataset_key in Path(obj).name.lower()
+        ]
+    )
 
 
 # CSV 바이트를 Parquet 바이트로 변환하고 row 수를 함께 반환한다.
@@ -142,19 +156,16 @@ def build_dataproc_transform_batch(
             "args": args,
         },
         "runtime_config": {
-            # 초기 개발/검증 단계에서 쿼터 부담을 줄이기 위한 최소 스펙
+            # 로컬/개발 프로젝트의 낮은 CPU 쿼터(예: 4 vCPU)에서도 실행되도록 최소 스펙으로 고정
             "properties": {
                 "dataproc.tier": "standard",
                 "spark.dynamicAllocation.enabled": "false",
-                # Dataproc Serverless 제약: cores는 4/8/16만 허용
-                # Dataproc Serverless 제약: executor는 최소 2개 필요
+                # executor는 최소 2개가 필요하다.
                 "spark.executor.instances": "2",
-                "spark.executor.cores": "4",
-                # 코어당 최소 메모리 조건(>= 1024MB/core)을 만족하도록 3g 사용
-                "spark.executor.memory": "3g",
-                "spark.driver.cores": "4",
-                "spark.driver.memory": "3g",
-                # Dataproc Serverless 제약: 디스크는 최소 250GB
+                "spark.executor.cores": "1",
+                "spark.executor.memory": "2g",
+                "spark.driver.cores": "1",
+                "spark.driver.memory": "2g",
                 "spark.dataproc.driver.disk.size": "250g",
                 "spark.dataproc.executor.disk.size": "250g",
             }

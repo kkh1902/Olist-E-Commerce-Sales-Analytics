@@ -172,6 +172,39 @@ flowchart LR
 - `notify_failure`
 - `cleanup_temp`
 
+## Processed 승격 정책 (운영안)
+### 승격 조건
+- `transform_to_temp` 성공
+- (권장) `dq_ge_check` 통과
+
+### 승격 대상
+- 입력: `temp/<dataset>/run_id=<run_id_safe>/*.parquet`
+- 출력: `processed/<dataset>/year=YYYY/month=MM/*.parquet`
+
+### 검증 조건
+- `temp_object_count == processed_object_count`
+- 파일 크기 0 bytes 금지
+- 가능하면 `row_count_in == row_count_out` 메타 검증
+
+### 실패 처리
+- 승격 실패 시 `rejected/.../failure_stage=promote/meta/reason.json` 기록
+- DAG 실패 + Slack 알림
+
+### 재실행(idempotency) 정책
+- 운영 기본값: `overwrite` 또는 `skip` 중 하나를 고정
+- 동일 `run_id` 재실행 시 정책에 맞게 동작하도록 구현
+
+## DAG 분리 전략 (권장)
+### 1단계 DAG: `gcs_csv_to_parquet`
+- 범위: `raw -> temp` (CSV를 Parquet로 변환)
+- 목적: 변환 로직만 빠르게 검증/운영
+
+### 2단계 DAG: `gcs_to_parquet_to_gcs`
+- 범위: `temp -> dq -> processed/rejected`
+- 목적: 품질검증/승격/격리 운영
+
+> 결론: 초기에는 DAG를 분리해 디버깅/운영을 단순화하고, 안정화 후 필요하면 단일 DAG로 통합한다.
+
 ## 모니터링 최소 항목
 - DAG/Task 성공률
 - 최신 파티션 생성 여부

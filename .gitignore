@@ -25,6 +25,10 @@ Thumbs.db
 __pycache__/
 *.pyc
 __init__.py
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
 
 # Terraform                                                                                        
 .terraform/                                                                                        
@@ -41,6 +45,11 @@ override.tf.json
 # Airflow
 airflow/airflow.cfg
 airflow/airflow.db*
+
+# venv / notebook artifacts
+.venv/
+**/.venv/
+**/.ipynb_checkpoints/
 
                                                                                                     
 # 민감 정보                                                                                        

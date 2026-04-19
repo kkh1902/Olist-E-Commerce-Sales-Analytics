@@ -1,0 +1,9 @@
+
+target/
+dbt_packages/
+dbt_modules/
+logs/
+.dbt/
+.DS_Store
+.idea/
+.vscode/
