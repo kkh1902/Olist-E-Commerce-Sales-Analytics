@@ -1,11 +1,11 @@
 # Terraform Module
 
-GCP 리소스 프로비저닝을 위한 Terraform 코드입니다.
+Terraform code for provisioning all GCP resources used by this pipeline.
 
 ## Files
 
-- `main.tf`: 리소스 정의
-- `variables.tf`: 입력 변수 정의
+- `main.tf` — resource definitions (GCS buckets, BigQuery datasets, IAM, service accounts)
+- `variables.tf` — input variable definitions
 
 ## Usage
 
@@ -16,4 +16,7 @@ terraform plan
 terraform apply
 ```
 
-실행 전 GCP 인증(`gcloud auth application-default login`)과 프로젝트/변수값 확인이 필요합니다.
+## Prerequisites
+
+- `gcloud auth application-default login` (or a service-account key with sufficient permissions)
+- Valid values set for the variables in `variables.tf` (project ID, region, bucket names, dataset, etc.)

@@ -1,7 +1,6 @@
 # ecommerce_pipeline (dbt)
 
-Olist e-commerce 데이터용 dbt 프로젝트입니다.  
-레이어는 `staging -> intermediate -> marts` 구조로 구성되어 있습니다.
+dbt project for the Olist e-commerce dataset. Layers follow `staging → intermediate → marts`.
 
 ## Project Structure
 
@@ -22,12 +21,22 @@ models/
     schema.yml
   marts/
     dim_customers.sql
+    dim_customer_unique.sql
     dim_products.sql
     fct_orders.sql
+    mart_daily_order_kpi.sql
+    mart_category_sales_daily.sql
+    mart_payment_type_daily.sql
+    mart_delivery_sla_daily.sql
+    mart_order_status_funnel_daily.sql
     schema.yml
 seeds/
   product_category_name_translation.csv
   schema.yml
+tests/
+  dim_customer_unique_consistency.sql
+  dim_customers_consistency.sql
+  dim_products_consistency.sql
 ```
 
 ## Source & Seed
@@ -47,16 +56,16 @@ seeds/
 ## Run Order
 
 ```bash
-cd /home/pc/dev/fin/ecommerce-pipeline/dbt/ecommerce_pipeline
+cd dbt/ecommerce_pipeline
 
-# 1) seed
+# 1) Seeds
 dbt seed
 
-# 2) build all layers
+# 2) Build all layers (runs models + tests)
 dbt build
 ```
 
-레이어별 실행:
+Layer-by-layer execution:
 
 ```bash
 dbt build --select staging
@@ -74,5 +83,5 @@ dbt ls --select marts
 
 ## Notes
 
-- `dbt build --select staging`에서 `source table not found`가 발생하면, BigQuery `dev_commerce_dataset`에 raw 테이블이 아직 적재되지 않은 상태입니다.
-- `dim_products`는 seed 테이블(`product_category_name_translation`)을 통해 카테고리 영문명을 조인합니다.
+- If `dbt build --select staging` fails with `source table not found`, the raw tables have not yet been loaded into BigQuery `dev_commerce_dataset`. Run the Airflow ingestion DAG first.
+- `dim_products` joins the `product_category_name_translation` seed to surface English category names.
